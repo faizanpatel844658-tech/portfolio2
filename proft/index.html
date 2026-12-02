@@ -1,0 +1,1691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf5ff">
+<title>Faizan Patel | Creative Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =================================
+   1. GLOBAL SETTINGS & THEMES
+================================= */
+
+:root {
+    --bg: #edf5ff;
+    --surface: rgba(255,255,255,.66);
+    --surface-solid: #ffffff;
+    --text: #17243b;
+    --muted: #697991;
+    --accent: #7c8cff;
+    --accent2: #bd91ed;
+    --border: rgba(255,255,255,.85);
+    --shadow: rgba(55,75,125,.10);
+    --nav-bg: rgba(255,255,255,.68);
+    --hero-glow: rgba(145,170,255,.28);
+    --radius: 26px;
+}
+
+body.dark {
+    --bg: #0b1020;
+    --surface: rgba(24,32,55,.76);
+    --surface-solid: #171f35;
+    --text: #f0f3ff;
+    --muted: #a3afca;
+    --accent: #9ba8ff;
+    --accent2: #d0a0ff;
+    --border: rgba(160,175,230,.13);
+    --shadow: rgba(0,0,0,.28);
+    --nav-bg: rgba(13,19,37,.82);
+    --hero-glow: rgba(100,110,255,.19);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background .7s ease, color .7s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+::selection {
+    background: var(--accent);
+    color: white;
+}
+
+/* =================================
+   2. BACKGROUND EFFECTS
+================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: var(--hero-glow);
+    filter: blur(100px);
+    top: -250px;
+    left: -200px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(204,165,255,.12);
+    filter: blur(110px);
+    bottom: -250px;
+    right: -180px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), #f1a6c2);
+    z-index: 9999;
+}
+
+/* =================================
+   3. CUSTOM CURSOR
+================================= */
+
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+}
+
+.cursor-outline {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--accent);
+    transition: width .2s, height .2s, background .2s;
+}
+
+.cursor-outline.hover {
+    width: 55px;
+    height: 55px;
+    background: rgba(124,140,255,.13);
+}
+
+@media (hover: none), (max-width: 768px) {
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+}
+
+/* =================================
+   4. NAVIGATION
+================================= */
+
+nav {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 1180px);
+    padding: 14px 23px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(22px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 10px 40px var(--shadow);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    transition: .3s;
+}
+
+.icon-btn:hover {
+    transform: translateY(-3px);
+    background: var(--accent);
+    color: white;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* =================================
+   5. COMMON SECTION STYLES
+================================= */
+
+section {
+    min-height: 100vh;
+    padding: 130px 8%;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--accent);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.section-heading {
+    font-size: clamp(38px, 5vw, 65px);
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+    line-height: 1.1;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg, #748cff, #b48be8, #f39db9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.btn {
+    padding: 15px 27px;
+    border-radius: 40px;
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: .3s;
+    border: 1px solid var(--accent);
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(100,120,220,.25);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* =================================
+   6. HERO SECTION
+================================= */
+
+.hero {
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero h1 {
+    font-size: clamp(53px, 7vw, 94px);
+    line-height: 1.02;
+    letter-spacing: -5px;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 550px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.animated-word {
+    display: inline-block;
+    min-width: 200px;
+    color: var(--accent);
+    animation: wordReveal .6s ease;
+}
+
+@keyframes wordReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.hero-visual {
+    height: 510px;
+    position: relative;
+    border-radius: 45% 55% 55% 45%;
+    background: radial-gradient(circle, var(--hero-glow), transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#character {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+}
+
+.orbit {
+    width: 310px;
+    height: 310px;
+    border: 1px solid rgba(125,140,255,.4);
+    border-radius: 50%;
+    position: absolute;
+    animation: rotate 15s linear infinite;
+    pointer-events: none;
+}
+
+.orbit::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    background: #f2a5c0;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    left: 45px;
+    box-shadow: 0 0 20px #f2a5c0;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.floating-tag {
+    position: absolute;
+    padding: 12px 18px;
+    background: var(--surface);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px var(--shadow);
+    animation: float 4s ease-in-out infinite;
+}
+
+.tag-one { top: 70px; right: 0; }
+.tag-two { bottom: 80px; left: 0; animation-delay: 1s; }
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+/* =================================
+   7. ABOUT SECTION
+================================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.photo-frame {
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 4 / 5;
+    border-radius: 35px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #d8e8ff, #eadcff, #d8f5eb);
+    border: 8px solid var(--border);
+    box-shadow: 0 25px 70px var(--shadow);
+    position: relative;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: #52617d;
+    text-align: center;
+    padding: 25px;
+}
+
+.photo-placeholder .photo-icon {
+    font-size: 55px;
+}
+
+.photo-placeholder p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.stat {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.stat h3 {
+    font-size: 29px;
+    color: var(--accent);
+}
+
+.stat p {
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+/* =================================
+   8. PROJECTS / 3D CARDS
+================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+    perspective: 1000px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    overflow: hidden;
+    transition: transform .18s ease, box-shadow .3s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+    box-shadow: 0 15px 40px var(--shadow);
+    position: relative;
+}
+
+.project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255,255,255,.3),
+        transparent 45%
+    );
+    pointer-events: none;
+}
+
+.project-card:hover {
+    box-shadow: 0 25px 55px var(--shadow);
+}
+
+.project-image {
+    height: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+    background: linear-gradient(135deg, #dceaff, #e9dcff);
+    transform: translateZ(22px);
+}
+
+.project-card:nth-child(2) .project-image {
+    background: linear-gradient(135deg, #ffe3ed, #e6e3ff);
+}
+
+.project-card:nth-child(3) .project-image {
+    background: linear-gradient(135deg, #d8f6ec, #dbe8ff);
+}
+
+.project-card:nth-child(4) .project-image {
+    background: linear-gradient(135deg, #ffe9d7, #f3e0ff);
+}
+
+.project-info {
+    padding: 27px;
+    transform: translateZ(15px);
+}
+
+.project-info h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* =================================
+   9. SKILLS
+================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 40px;
+}
+
+.skill {
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.skill:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px var(--shadow);
+}
+
+.skill span {
+    font-size: 34px;
+    display: block;
+    margin-bottom: 13px;
+}
+
+.skill h3 {
+    font-size: 16px;
+}
+
+/* =================================
+   10. CONTACT
+================================= */
+
+.contact-box {
+    padding: 65px 35px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 35px;
+    box-shadow: 0 20px 50px var(--shadow);
+}
+
+.contact-box h2 {
+    font-size: clamp(38px, 5vw, 65px);
+    margin-bottom: 20px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    padding: 12px 22px;
+    border-radius: 30px;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* =================================
+   11. REVEAL ANIMATIONS
+================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =================================
+   12. THEME PANEL
+================================= */
+
+.theme-panel {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 40px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.theme-dot {
+    width: 22px;
+    height: 22px;
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.theme-dot:hover {
+    transform: scale(1.2);
+}
+
+/* =================================
+   13. RESPONSIVE DESIGN
+================================= */
+
+@media(max-width: 900px) {
+    .hero-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        height: 420px;
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .photo-frame {
+        margin: auto;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    nav {
+        padding: 12px 17px;
+    }
+
+    .menu-btn {
+        display: grid;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px;
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 35px var(--shadow);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    section {
+        padding: 110px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero-visual {
+        height: 340px;
+    }
+
+    .orbit {
+        width: 240px;
+        height: 240px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-panel {
+        bottom: 12px;
+        right: 12px;
+    }
+
+    .contact-box {
+        padding: 45px 20px;
+    }
+}
+
+@media(max-width: 400px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    .icon-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =================================
+   RESPONSIVE POLISH
+================================= */
+html { scroll-padding-top: 100px; }
+img, canvas { max-width: 100%; }
+button, a { -webkit-tap-highlight-color: transparent; }
+nav { gap: 12px; }
+.nav-links a { display: inline-block; padding: 5px 0; }
+.hero-grid, .about-grid, .projects-grid, .skills-grid { min-width: 0; }
+.hero-visual { min-width: 0; }
+.project-card, .skill, .stat { min-width: 0; }
+.btn { min-height: 48px; }
+.photo-frame { width: min(100%, 390px); }
+#character { display: block; }
+@media (max-width: 700px) {
+    nav { top: 10px; width: calc(100% - 24px); }
+    section { min-height: auto; padding: 100px 6% 75px; }
+    .hero { min-height: 100svh; padding-top: 125px; }
+    .hero-grid { gap: 24px; }
+    .hero h1 { font-size: clamp(45px, 13vw, 66px); line-height: 1.04; }
+    .hero-description, .section-description { font-size: 15px; }
+    .hero-visual { height: min(86vw, 350px); }
+    .floating-tag { padding: 9px 12px; font-size: 11px; }
+    .tag-one { top: 24px; right: 0; }
+    .tag-two { bottom: 28px; left: 0; }
+    .about-grid { gap: 28px; }
+    .photo-frame { max-width: 310px; }
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stat { padding: 14px 8px; text-align: center; }
+    .stat h3 { font-size: 23px; }
+    .stat p { font-size: 10px; }
+    .projects-grid { gap: 18px; margin-top: 30px; }
+    .project-image { height: 190px; }
+    .project-info { padding: 21px; }
+    .skills-grid { gap: 12px; }
+    .skill { padding: 23px 10px; }
+    .contact-box { padding: 38px 18px; }
+    .social-links { gap: 9px; }
+    .social-links a { padding: 11px 15px; font-size: 13px; }
+}
+@media (max-width: 380px) {
+    .logo { font-size: 16px; }
+    .nav-right { gap: 6px; }
+    .nav-actions { gap: 6px; }
+    .icon-btn { width: 34px; height: 34px; }
+    .stats { grid-template-columns: 1fr; }
+    .buttons { gap: 10px; }
+    .buttons .btn { width: 100%; }
+    .theme-panel { gap: 6px; padding: 9px; }
+    .theme-dot { width: 19px; height: 19px; }
+}
+@media (hover: none) {
+    .project-card:hover, .skill:hover, .btn:hover { transform: none; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-outline" id="cursorOutline"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress"></div>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home" class="logo">FAIZAN<span>.</span></a>
+
+    <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle"
+                aria-label="Toggle dark mode" title="Dark mode">
+                ☾
+            </button>
+
+            <button class="icon-btn menu-btn" id="menuBtn"
+                aria-label="Toggle menu">
+                ☰
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- =================================
+     HERO SECTION
+================================= -->
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="reveal">
+            <div class="eyebrow">WELCOME TO MY UNIVERSE</div>
+
+            <h1>
+                I'm <span class="gradient-text">Faizan</span><br>
+                Patel.
+            </h1>
+
+            <h2 style="font-size:clamp(19px,3vw,27px);margin-bottom:18px;">
+                A <span class="animated-word" id="animatedWord">Creative Thinker</span>
+            </h2>
+
+            <p class="hero-description">
+                A creative mind with a passion for technology,
+                innovation, and building extraordinary digital experiences.
+                Welcome to my personal space on the internet.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn">Explore My Work ↗</a>
+                <a href="#contact" class="btn btn-outline">Let's Connect</a>
+            </div>
+
+        </div>
+
+        <div class="hero-visual reveal">
+            <canvas id="character"></canvas>
+            <div class="orbit"></div>
+            <div class="floating-tag tag-one">✦ Creative Thinker</div>
+            <div class="floating-tag tag-two">✧ Future Builder</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =================================
+     ABOUT SECTION
+================================= -->
+
+<section id="about">
+    <div class="container about-grid">
+
+        <div class="reveal">
+
+            <!-- PHOTO SPACE: ADD YOUR PHOTO LINK BELOW -->
+
+            <div class="photo-frame">
+                <img
+                    src="image.jpg"
+                    alt="Faizan Patel"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+
+                <div class="photo-placeholder" style="display:none;">
+                    <div class="photo-icon">📸</div>
+                    <h3>Your Photo Here</h3>
+                    <p>
+                        Replace the image link in the HTML code
+                        with your own photo URL.
+                    </p>
+                </div>
+            </div>
+
+            <!-- END PHOTO SPACE -->
+
+        </div>
+
+        <div class="about-content reveal">
+            <div class="eyebrow">GET TO KNOW ME</div>
+
+            <h2 class="section-heading">
+                Beyond the <span class="gradient-text">Ordinary.</span>
+            </h2>
+
+            <p>
+                Hey! I'm Faizan Patel. I believe in thinking differently,
+                learning continuously, and turning ideas into reality.
+            </p>
+
+            <p>
+                I'm passionate about technology, creativity, digital
+                experiences, and exploring the possibilities of the future.
+                My goal is to keep growing and create something meaningful.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>∞</h3>
+                    <p>Big Dreams</p>
+                </div>
+
+                <div class="stat">
+                    <h3>24/7</h3>
+                    <p>Learning Mindset</p>
+                </div>
+
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Passion</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =================================
+     PROJECTS SECTION
+================================= -->
+
+<section id="projects">
+    <div class="container">
+
+        <div class="reveal">
+            <div class="eyebrow">MY CREATIVE WORLD</div>
+
+            <h2 class="section-heading">
+                Things I <span class="gradient-text">Create.</span>
+            </h2>
+
+            <p class="section-description">
+                A collection of ideas, experiments, and projects.
+                Replace these sample cards with your real work.
+            </p>
+        </div>
+
+        <div class="projects-grid">
+
+            <div class="project-card reveal">
+                <div class="project-image">🚀</div>
+                <div class="project-info">
+                    <h3>Digital Experiences</h3>
+                    <p>Creating modern and engaging digital experiences with creativity and technology.</p>
+                    <a href="#" class="btn btn-outline">View Project ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-image">💡</div>
+                <div class="project-info">
+                    <h3>Creative Ideas</h3>
+                    <p>Exploring new concepts and turning interesting ideas into meaningful projects.</p>
+                    <a href="#" class="btn btn-outline">View Project ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-image">🌐</div>
+                <div class="project-info">
+                    <h3>Web Development</h3>
+                    <p>Building beautiful, responsive websites and experimenting with modern design.</p>
+                    <a href="#" class="btn btn-outline">View Project ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-image">🎬</div>
+                <div class="project-info">
+                    <h3>Creative Content</h3>
+                    <p>Combining storytelling, design, and technology to create engaging content.</p>
+                    <a href="#" class="btn btn-outline">View Project ↗</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =================================
+     SKILLS SECTION
+================================= -->
+
+<section id="skills">
+    <div class="container">
+
+        <div class="reveal">
+            <div class="eyebrow">WHAT I EXPLORE</div>
+
+            <h2 class="section-heading">
+                My <span class="gradient-text">Interests.</span>
+            </h2>
+
+            <p class="section-description">
+                Areas I'm interested in learning, exploring, and developing.
+            </p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill reveal">
+                <span>💻</span>
+                <h3>Technology</h3>
+            </div>
+
+            <div class="skill reveal">
+                <span>🌐</span>
+                <h3>Web Development</h3>
+            </div>
+
+            <div class="skill reveal">
+                <span>🎨</span>
+                <h3>Creative Design</h3>
+            </div>
+
+            <div class="skill reveal">
+                <span>🤖</span>
+                <h3>Artificial Intelligence</h3>
+            </div>
+
+            <div class="skill reveal">
+                <span>📈</span>
+                <h3>Business</h3>
+            </div>
+
+            <div class="skill reveal">
+                <span>🎥</span>
+                <h3>Content Creation</h3>
+            </div>
+
+            <div class="skill reveal">
+                <span>🚀</span>
+                <h3>Innovation</h3>
+            </div>
+
+            <div class="skill reveal">
+                <span>🧠</span>
+                <h3>Problem Solving</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =================================
+     CONTACT SECTION
+================================= -->
+
+<section id="contact">
+    <div class="container">
+
+        <div class="contact-box reveal">
+
+            <div class="eyebrow">LET'S CONNECT</div>
+
+            <h2>
+                Have an idea?<br>
+                <span class="gradient-text">Let's create.</span>
+            </h2>
+
+            <p>
+                I'm always open to connecting with creative minds,
+                exploring opportunities, and discussing exciting ideas.
+            </p>
+
+            <!-- REPLACE WITH YOUR EMAIL -->
+            <a href="mailto:faizanpatel844548@gmail.com" class="btn">
+                Send Me an Email ↗
+            </a>
+
+            <div class="social-links">
+
+                <!-- REPLACE THESE LINKS WITH YOUR OWN -->
+
+                <a href="https://www.instagram.com/faizan_patel_011?hvrq=MWkxajV2NmFtdnl3MA=="
+                   target="_blank" rel="noopener noreferrer">
+                    Instagram ↗
+                </a>
+
+                <a href=""
+                   target="_blank" rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+                <a href="https://wa.me/918446582039"
+                   target="_blank" rel="noopener noreferrer">
+                    WhatsApp ↗
+                </a>
+
+                <a href="https://github.com/yourusername"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 Faizan Patel. Crafted with creativity and passion.
+</footer>
+
+<!-- COLOUR SELECTOR -->
+
+<div class="theme-panel">
+    <button class="theme-dot" style="background:#b7ceff"
+        onclick="setTheme('ice')" aria-label="Ice blue"></button>
+
+    <button class="theme-dot" style="background:#ddc4ff"
+        onclick="setTheme('lavender')" aria-label="Lavender"></button>
+
+    <button class="theme-dot" style="background:#b8edda"
+        onclick="setTheme('mint')" aria-label="Mint"></button>
+
+    <button class="theme-dot" style="background:#ffc5d6"
+        onclick="setTheme('rose')" aria-label="Rose"></button>
+
+    <button class="theme-dot" style="background:#ffdab5"
+        onclick="setTheme('peach')" aria-label="Peach"></button>
+</div>
+
+<!-- =================================
+     INTERACTIVE 3D OBJECT — FOLLOWS THE CURSOR
+================================= -->
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas = document.getElementById('character');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+camera.position.z = 7;
+
+const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+const keyLight = new THREE.PointLight(0x9caaff, 32, 20);
+keyLight.position.set(3, 4, 5);
+scene.add(keyLight);
+const pinkLight = new THREE.PointLight(0xf2a5c0, 18, 18);
+pinkLight.position.set(-3, -2, 3);
+scene.add(pinkLight);
+
+// A sleek 3D object replaces the moving character.
+const interactiveObject = new THREE.Group();
+scene.add(interactiveObject);
+
+const core = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.05, 3),
+    new THREE.MeshPhysicalMaterial({
+        color: 0x899cff,
+        metalness: 0.72,
+        roughness: 0.2,
+        transmission: 0.12,
+        clearcoat: 1,
+        clearcoatRoughness: 0.12
+    })
+);
+interactiveObject.add(core);
+
+const wire = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.18, 2),
+    new THREE.MeshBasicMaterial({
+        color: 0xd7dcff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.32
+    })
+);
+interactiveObject.add(wire);
+
+const ringMaterial = new THREE.MeshBasicMaterial({
+    color: 0xf2a5c0,
+    transparent: true,
+    opacity: 0.85
+});
+const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(1.55, 0.018, 12, 120),
+    ringMaterial
+);
+ring.rotation.x = 1.12;
+ring.rotation.y = 0.28;
+interactiveObject.add(ring);
+
+const secondRing = new THREE.Mesh(
+    new THREE.TorusGeometry(1.72, 0.009, 8, 120),
+    new THREE.MeshBasicMaterial({
+        color: 0x9caaff,
+        transparent: true,
+        opacity: 0.55
+    })
+);
+secondRing.rotation.x = 0.45;
+secondRing.rotation.y = -0.65;
+interactiveObject.add(secondRing);
+
+// Pointer position controls the object's position and tilt.
+let targetX = 0;
+let targetY = 0;
+let targetRotateX = 0;
+let targetRotateY = 0;
+let pointerInside = false;
+
+function updatePointer(event) {
+    const bounds = canvas.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    targetX = (x - 0.5) * 1.15;
+    targetY = (0.5 - y) * 0.85;
+    targetRotateY = (x - 0.5) * 0.9;
+    targetRotateX = (y - 0.5) * 0.65;
+    pointerInside = true;
+}
+
+canvas.addEventListener('pointermove', updatePointer);
+canvas.addEventListener('pointerleave', () => {
+    targetX = 0;
+    targetY = 0;
+    targetRotateX = 0;
+    targetRotateY = 0;
+    pointerInside = false;
+});
+
+// On touch screens, the object responds to finger movement too.
+canvas.addEventListener('touchmove', event => {
+    if (event.touches.length) updatePointer(event.touches[0]);
+}, { passive: true });
+
+function resizeObject() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+}
+
+const resizeObserver = new ResizeObserver(resizeObject);
+resizeObserver.observe(canvas);
+resizeObject();
+
+function render() {
+    requestAnimationFrame(render);
+    // Smooth cursor-follow movement; no autonomous character animation.
+    interactiveObject.position.x += (targetX - interactiveObject.position.x) * 0.075;
+    interactiveObject.position.y += (targetY - interactiveObject.position.y) * 0.075;
+    interactiveObject.rotation.x += (targetRotateX - interactiveObject.rotation.x) * 0.055;
+    interactiveObject.rotation.y += (targetRotateY - interactiveObject.rotation.y) * 0.055;
+    renderer.render(scene, camera);
+}
+render();
+</script>
+
+<!-- =================================
+     WEBSITE INTERACTIONS
+================================= -->
+
+<script>
+// =================================
+// THEME SYSTEM
+// =================================
+
+const themes = {
+    ice: {
+        bg: '#edf5ff',
+        text: '#17243b',
+        accent: '#7c8cff',
+        accent2: '#bd91ed'
+    },
+
+    lavender: {
+        bg: '#f2edff',
+        text: '#302442',
+        accent: '#a77be8',
+        accent2: '#d19bc9'
+    },
+
+    mint: {
+        bg: '#e8f8f1',
+        text: '#173d32',
+        accent: '#58b99a',
+        accent2: '#8bc9d9'
+    },
+
+    rose: {
+        bg: '#fff0f4',
+        text: '#452635',
+        accent: '#e88eae',
+        accent2: '#bd91ed'
+    },
+
+    peach: {
+        bg: '#fff3e8',
+        text: '#493323',
+        accent: '#e99c64',
+        accent2: '#e9b4a1'
+    }
+};
+
+function setTheme(name) {
+    const theme = themes[name];
+    if (!theme) return;
+
+    document.documentElement.style.setProperty('--bg', theme.bg);
+    document.documentElement.style.setProperty('--text', theme.text);
+    document.documentElement.style.setProperty('--accent', theme.accent);
+    document.documentElement.style.setProperty('--accent2', theme.accent2);
+}
+
+// =================================
+// DARK MODE
+// =================================
+
+const themeToggle = document.getElementById('themeToggle');
+
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+
+    const isDark = document.body.classList.contains('dark');
+
+    themeToggle.textContent = isDark ? '☀' : '☾';
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeToggle.title = isDark ? 'Light mode' : 'Dark mode';
+
+    localStorage.setItem('faizan-dark-mode', isDark ? 'on' : 'off');
+
+});
+
+if (localStorage.getItem('faizan-dark-mode') === 'on') {
+    document.body.classList.add('dark');
+    themeToggle.textContent = '☀';
+    themeToggle.setAttribute('aria-label', 'Switch to light mode');
+    themeToggle.title = 'Light mode';
+}
+
+// =================================
+// AUTOMATIC SCROLL COLOUR CHANGES
+// =================================
+
+const sections = document.querySelectorAll('section');
+
+const sectionThemes = [
+    'ice',
+    'lavender',
+    'mint',
+    'rose',
+    'peach',
+    'ice'
+];
+
+const themeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const index = [...sections].indexOf(entry.target);
+
+            if (!document.body.classList.contains('dark')) {
+                setTheme(sectionThemes[index] || 'ice');
+            }
+        }
+    });
+}, {
+    threshold: .45
+});
+
+sections.forEach(section => themeObserver.observe(section));
+
+// =================================
+// CUSTOM CURSOR
+// =================================
+
+const cursorDot = document.getElementById('cursorDot');
+const cursorOutline = document.getElementById('cursorOutline');
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let mouseX = 0;
+    let mouseY = 0;
+    let outlineX = 0;
+    let outlineY = 0;
+
+    document.addEventListener('mousemove', event => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+    });
+
+    function moveCursor() {
+        outlineX += (mouseX - outlineX) * .16;
+        outlineY += (mouseY - outlineY) * .16;
+
+        cursorOutline.style.left = outlineX + 'px';
+        cursorOutline.style.top = outlineY + 'px';
+
+        requestAnimationFrame(moveCursor);
+    }
+
+    moveCursor();
+
+    document.querySelectorAll('a, button, .project-card, .skill').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursorOutline.classList.add('hover');
+        });
+
+        el.addEventListener('mouseleave', () => {
+            cursorOutline.classList.remove('hover');
+        });
+    });
+}
+
+// =================================
+// 3D TILT PROJECT CARDS
+// =================================
+
+const cards = document.querySelectorAll('.project-card');
+
+cards.forEach(card => {
+    card.addEventListener('mousemove', event => {
+        if (window.matchMedia('(hover: none)').matches) return;
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -7;
+        const rotateY = ((x - centerX) / centerX) * 7;
+
+        card.style.transform =
+            `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02,1.02,1.02)`;
+
+        card.style.setProperty('--mouse-x', x + 'px');
+        card.style.setProperty('--mouse-y', y + 'px');
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform =
+            'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+    });
+});
+
+// =================================
+// ANIMATED TEXT
+// =================================
+
+const words = [
+    'Creative Thinker',
+    'Future Builder',
+    'Tech Explorer',
+    'Dream Chaser',
+    'Digital Creator'
+];
+
+let wordIndex = 0;
+
+const animatedWord = document.getElementById('animatedWord');
+
+setInterval(() => {
+    wordIndex = (wordIndex + 1) % words.length;
+
+    animatedWord.style.animation = 'none';
+    void animatedWord.offsetWidth;
+
+    animatedWord.textContent = words[wordIndex];
+    animatedWord.style.animation = 'wordReveal .6s ease';
+}, 2400);
+
+// =================================
+// SCROLL PROGRESS BAR
+// =================================
+
+window.addEventListener('scroll', () => {
+    const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress =
+        scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+
+    document.getElementById('progress').style.width =
+        progress + '%';
+});
+
+// =================================
+// SCROLL REVEAL ANIMATIONS
+// =================================
+
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: .15
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    revealObserver.observe(element);
+});
+
+// =================================
+// MOBILE MENU
+// =================================
+
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    menuBtn.textContent =
+        navLinks.classList.contains('active') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuBtn.textContent = '☰';
+    });
+});
+
+// INITIAL THEME
+setTheme('ice');
+</script>
+
+</body>
+</html>
